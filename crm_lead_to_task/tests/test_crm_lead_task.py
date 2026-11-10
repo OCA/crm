@@ -6,6 +6,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestCrmLeadTask(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -48,14 +50,13 @@ class TestCrmLeadTask(BaseCommon):
 
     def test_action_view_tasks(self):
         """Test that action_view_tasks returns the correct action"""
-        action = self.lead.action_view_tasks()
+        action = self.lead.action_view_lead_tasks()
 
-        expected_domain = [("lead_id", "=", self.lead.id)]
+        expected_domain = [("id", "in", self.lead.task_ids.ids)]
         self.assertEqual(action["type"], "ir.actions.act_window")
         self.assertEqual(action["res_model"], "project.task")
-        self.assertEqual(action["view_mode"], "list,form")
+        self.assertEqual(action["views"], [(False, "list"), (False, "form")])
         self.assertEqual(action["domain"], expected_domain)
-        self.assertEqual(action["context"]["default_search_lead_id"], self.lead.id)
         self.assertEqual(
             action["name"], self.env._("Tasks from crm lead %s", self.lead.name)
         )
@@ -66,7 +67,7 @@ class TestCrmLeadTask(BaseCommon):
 
         self.assertEqual(action["type"], "ir.actions.act_window")
         self.assertEqual(action["res_model"], "crm.lead")
-        self.assertEqual(action["view_mode"], "form")
+        self.assertEqual(action["views"], [(False, "form")])
         self.assertEqual(action["res_id"], self.lead.id)
         self.assertEqual(action["name"], self.env._("Lead: %s", self.lead.name))
 
@@ -78,7 +79,7 @@ class TestCrmLeadTask(BaseCommon):
         attachment = self.env["ir.attachment"].create(
             {
                 "name": "Attach1",
-                "datas": "bWlncmF0aW9uIHRlc3Q=",
+                "raw": b"bWlncmF0aW9uIHRlc3Q=",
                 "res_model": "crm.lead",
                 "res_id": self.lead.id,
             }
@@ -106,7 +107,7 @@ class TestCrmLeadTask(BaseCommon):
         attachment = self.env["ir.attachment"].create(
             {
                 "name": "Attach2",
-                "datas": "bWlncmF0aW9uIHRlc3Q=",
+                "raw": b"bWlncmF0aW9uIHRlc3Q=",
                 "res_model": "crm.lead",
                 "res_id": self.lead.id,
             }
@@ -144,7 +145,7 @@ class TestCrmLeadTask(BaseCommon):
         attachment = self.env["ir.attachment"].create(
             {
                 "name": "Attach3",
-                "datas": "bWlncmF0aW9uIHRlc3Q=",
+                "raw": b"bWlncmF0aW9uIHRlc3Q=",
                 "res_model": "crm.lead",
                 "res_id": self.lead.id,
             }

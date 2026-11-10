@@ -30,10 +30,10 @@
             <!-- Add a smart button to the tasks created from this lead -->
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button
-                    name="action_view_tasks"
+                    name="action_view_lead_tasks"
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-pencil"
+                    icon="edit"
                     invisible="task_count &lt; 1"
                 >
                     <div class="o_stat_info">
