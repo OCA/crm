@@ -8,26 +8,21 @@ class CrmLead(models.Model):
     _inherit = "crm.lead"
 
     task_ids = fields.One2many("project.task", "lead_id")
-    task_count = fields.Integer(compute="_compute_task_count")
+    lead_task_count = fields.Integer(compute="_compute_lead_task_count")
     crm_archive_lead_on_convert = fields.Boolean(
         related="company_id.crm_archive_lead_on_convert"
     )
 
     @api.depends("task_ids")
-    def _compute_task_count(self):
+    def _compute_lead_task_count(self):
         for lead in self:
-            lead.task_count = len(lead.task_ids)
+            lead.lead_task_count = len(lead.task_ids)
 
-    def action_view_tasks(self):
+    def action_view_lead_tasks(self):
         self.ensure_one()
-        return {
-            "type": "ir.actions.act_window",
-            "res_model": "project.task",
-            "view_mode": "list,form",
-            "domain": [("lead_id", "=", self.id)],
-            "context": {"default_search_lead_id": self.id},
-            "name": self.env._("Tasks from crm lead %s", self.name),
-        }
+        return self.task_ids._get_records_action(
+            name=self.env._("Tasks from crm lead %s", self.name),
+        )
 
     def _get_values_task_from_lead(self, project):
         """Prepare values to create a task from the lead."""
@@ -42,7 +37,6 @@ class CrmLead(models.Model):
             "description": self.description,
             "project_id": project.id,
             "partner_id": partner.id,
-            "email_cc": self.email_cc,
             "lead_id": self.id,
         }
 
@@ -86,9 +80,9 @@ class CrmLead(models.Model):
                 self.company_id.crm_force_project_id
             )
         else:
-            action = self.env.ref(
+            action = self.env["ir.actions.actions"]._for_xml_id(
                 "crm_lead_to_task.crm_lead_convert2task_action"
-            ).read()[0]
+            )
             action["context"] = {"default_lead_id": self.id}
 
         return action

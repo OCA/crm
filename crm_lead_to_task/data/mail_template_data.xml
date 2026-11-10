@@ -5,7 +5,7 @@
         id="project_message_user_assigned"
         inherit_id="project.project_message_user_assigned"
     >
-        <xpath expr="//t[@t-esc='object.display_name']" position="after">
+        <xpath expr="//t[@t-out='object.display_name']" position="after">
             <span t-if="object.effective_lead_id"> of lead/opportunity <t
                 t-out="object.effective_lead_id.display_name"
             /></span>
