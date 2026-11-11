@@ -1,8 +1,7 @@
-1. First, you must go to the lead and, in the "Additional Information" tab, 
-fill in the fields in the "Number of Employees" group.
-2. You must convert the lead into an opportunity using one of the options 
-offered by Odoo from the wizard.
-3. Select the option to create a contact in the wizard.
+1. In the lead form, open the "Extra Info" tab and fill in the fields of the
+"Employee quantity" group.
+2. Convert the lead into an opportunity with the wizard.
+3. Select "Create a new customer" in the wizard.
 
 Remember that the information will be saved in the company-type contact. 
 To do this, you must have a lead with a company name.
