@@ -1,4 +1,4 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="crm.crm_lost_reason_action" model="ir.actions.act_window">
         <field name="name">Win or Lost Reasons</field>
