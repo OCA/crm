@@ -119,6 +119,37 @@ class TestCrmSalespersonPlannerVisit(TestCrmSalespersonPlannerVisitBase):
         self.assertFalse(self.visit1.calendar_event_id.meeting_activity_ids)
         self.assertFalse(self.visit1.activity_ids)
 
+    def test_salesman_reassign_visit(self):
+        """A salesman can hand over one of their visits to a colleague."""
+        visit = self.visit_model.with_user(self.salesman_a).create(
+            {"partner_id": self.partner1.id}
+        )
+        visit.action_confirm()
+        event = visit.sudo().calendar_event_id
+        self.env.invalidate_all()
+        visit.with_user(self.salesman_a).write({"user_id": self.salesman_b.id})
+        self.assertEqual(visit.sudo().user_id, self.salesman_b)
+        self.assertEqual(event.user_id, self.salesman_b)
+        self.assertIn(self.salesman_b.partner_id, event.partner_ids)
+        self.assertNotIn(self.salesman_a.partner_id, event.partner_ids)
+
+    def test_event_of_hidden_visit_cannot_be_deleted(self):
+        visit = self.visit_model.create(
+            {"partner_id": self.partner1.id, "user_id": self.salesman_b.id}
+        )
+        visit.action_confirm()
+        with self.assertRaises(ValidationError):
+            visit.calendar_event_id.with_user(self.salesman_a).unlink()
+
+    def test_copy_does_not_share_event(self):
+        self.visit1.action_confirm()
+        event = self.visit1.calendar_event_id
+        duplicate = self.visit1.copy()
+        self.assertFalse(duplicate.calendar_event_id)
+        duplicate.action_cancel(self.cancel)
+        self.assertTrue(event.exists())
+        self.assertEqual(self.visit1.calendar_event_id, event)
+
     def test_user_id_domain_implied_salesman(self):
         """Users that only get the salesman group through an implied group
         (e.g. Sales / Administrator) can be selected as salesperson."""

@@ -76,7 +76,7 @@ class CrmSalespersonPlannerVisit(models.Model):
     visit_template_id = fields.Many2one(
         comodel_name="crm.salesperson.planner.visit.template"
     )
-    calendar_event_id = fields.Many2one(comodel_name="calendar.event")
+    calendar_event_id = fields.Many2one(comodel_name="calendar.event", copy=False)
 
     _name_uniq = models.Constraint(
         "unique (name)",
@@ -191,5 +191,8 @@ class CrmSalespersonPlannerVisit(models.Model):
                     new_vals["stop"] = values.get("date")
                 if values.get("user_id"):
                     new_vals["user_id"] = values.get("user_id")
-                item.calendar_event_id.write(new_vals)
+                # the change comes from the visit: do not write it back
+                item.calendar_event_id.with_context(bypass_update_visit=True).write(
+                    new_vals
+                )
         return ret_val

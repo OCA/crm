@@ -39,14 +39,16 @@ class CalendarEvent(models.Model):
                         ).ids
                         partner_ids.append(user_id.partner_id.id)
                         values["partner_ids"] = [(6, 0, partner_ids)]
-                salesperson_visit_events.mapped(
-                    "salesperson_planner_visit_ids"
-                ).with_context(bypass_update_event=True).write(new_vals)
+                if not self.env.context.get("bypass_update_visit"):
+                    salesperson_visit_events.mapped(
+                        "salesperson_planner_visit_ids"
+                    ).with_context(bypass_update_event=True).write(new_vals)
         return super().write(values)
 
     def _check_salesperson_visit(self):
         if not self.env.context.get("bypass_cancel_visit"):
-            salesperson_visit_events = self.filtered(
+            # sudo: the protection must not depend on the visits the user can read
+            salesperson_visit_events = self.sudo().filtered(
                 lambda a: (
                     a.res_model == "crm.salesperson.planner.visit"
                     and a.salesperson_planner_visit_ids
@@ -63,6 +65,6 @@ class CalendarEvent(models.Model):
                     )
                 raise ValidationError(error_msg)
 
-    def unlink(self):
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_salesperson_visit(self):
         self._check_salesperson_visit()
-        return super().unlink()
