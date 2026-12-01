@@ -1,11 +1,12 @@
-# Copyright 2025 Tecnativa - Víctor Martínez
+# Copyright 2025-2026 Tecnativa - Víctor Martínez
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-from odoo.tests.common import TransactionCase
-
+from odoo.addons.base.tests.common import BaseCommon
 from odoo.addons.mail.tests.common import MailCase
 
 
-class TestCrmStageMail(TransactionCase, MailCase):
+class TestCrmStageMail(BaseCommon, MailCase):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -21,8 +22,7 @@ class TestCrmStageMail(TransactionCase, MailCase):
                 "sequence": 10,
             }
         )
-        template = cls.env.ref("crm.mail_template_demo_crm_lead")
-        template.subject = "Welcome"
+        template = cls._create_template("crm.lead", {"subject": "Welcome"})
         cls.stage_qualified = cls.env["crm.stage"].create(
             {
                 "name": "Qualified",

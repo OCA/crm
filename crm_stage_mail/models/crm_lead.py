@@ -1,4 +1,4 @@
-# Copyright 2025 Tecnativa - Víctor Martínez
+# Copyright 2025-2026 Tecnativa - Víctor Martínez
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 from odoo import models
 
@@ -6,10 +6,10 @@ from odoo import models
 class CrmLead(models.Model):
     _inherit = "crm.lead"
 
-    def _track_template(self, changes):
-        res = super()._track_template(changes)
+    def _track_template_parameters(self, tracked_fields):
+        res = super()._track_template_parameters(tracked_fields)
         lead = self[0]
-        if "stage_id" in changes and lead.stage_id.mail_template_id:
+        if "stage_id" in tracked_fields and lead.stage_id.mail_template_id:
             res["stage_id"] = (
                 lead.stage_id.mail_template_id,
                 {
