@@ -43,7 +43,7 @@ class CrmSalespersonPlannerVisit(models.Model):
         tracking=True,
         default=lambda self: self.env.user,
         domain=lambda self: [
-            ("group_ids", "in", self.env.ref("sales_team.group_sale_salesman").id)
+            ("all_group_ids", "in", self.env.ref("sales_team.group_sale_salesman").id)
         ],
     )
     opportunity_ids = fields.Many2many(
@@ -153,7 +153,6 @@ class CrmSalespersonPlannerVisit(models.Model):
                 item._prepare_calendar_event_vals()
             )
             if event:
-                event.activity_ids.unlink()
                 item.calendar_event_id = event
             events += event
         return events

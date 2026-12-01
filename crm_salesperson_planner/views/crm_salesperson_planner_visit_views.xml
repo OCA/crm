@@ -23,27 +23,29 @@
                     name="action_draft"
                     type="object"
                     invisible="state not in ['cancel','incident', 'done']"
-                    icon="fa-undo"
+                    icon="undo"
                     title="Draft"
                 />
                 <button
                     name="action_confirm"
                     type="object"
-                    icon="fa-calendar text-success"
+                    icon="calendar_today"
+                    icon_class="oi-filled text-success"
                     invisible="state != 'draft'"
                     title="Confirm"
                 />
                 <button
                     name="action_done"
                     type="object"
-                    icon="fa-check"
+                    icon="check"
                     invisible="state != 'confirm'"
                     title="Done"
                 />
                 <button
                     name="%(crm_salesperson_planner_visit_close_wiz_action)d"
                     type="action"
-                    icon="fa-ban text-danger"
+                    icon="block"
+                    icon_class="text-danger"
                     invisible="state in ['cancel','incident', 'done']"
                     context="{'att_close_type':'cancel'}"
                     title="Close Reasons"
@@ -51,7 +53,7 @@
                 <button
                     name="%(crm_salesperson_planner_visit_close_wiz_action)d"
                     type="action"
-                    icon="fa-exclamation-triangle"
+                    icon="warning"
                     invisible="state != 'confirm'"
                     context="{'att_close_type':'incident'}"
                     title="Close Reasons"

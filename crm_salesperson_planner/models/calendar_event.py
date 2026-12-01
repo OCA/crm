@@ -1,7 +1,7 @@
 # Copyright 2021 Sygel - Manuel Regidor
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html)
 
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -13,6 +13,13 @@ class CalendarEvent(models.Model):
         comodel_name="crm.salesperson.planner.visit",
         inverse_name="calendar_event_id",
     )
+
+    @api.model
+    def _get_activity_excluded_models(self):
+        # the visit itself is the meeting: no Meeting activity on it
+        return super()._get_activity_excluded_models() + [
+            "crm.salesperson.planner.visit"
+        ]
 
     def write(self, values):
         if values.get("start") or values.get("user_id"):

@@ -40,7 +40,7 @@ class CrmSalespersonPlannerVisitTemplate(models.Model):
         tracking=True,
         default=lambda self: self.env.user,
         domain=lambda self: [
-            ("group_ids", "in", self.env.ref("sales_team.group_sale_salesman").id)
+            ("all_group_ids", "in", self.env.ref("sales_team.group_sale_salesman").id)
         ],
     )
     partner_id = fields.Many2one(
@@ -206,9 +206,9 @@ class CrmSalespersonPlannerVisitTemplate(models.Model):
         """Same method as in calendar.event."""
         for item in self:
             if item.allday:
-                enddate = fields.Datetime.from_string(item.stop_date or item.stop)
+                enddate = fields.Datetime.to_datetime(item.stop_date or item.stop)
                 enddate = enddate.replace(hour=18)
-                startdate = fields.Datetime.from_string(item.start_date or item.start)
+                startdate = fields.Datetime.to_datetime(item.start_date or item.start)
                 startdate = startdate.replace(hour=8)
                 if item.start_date and item.stop_date:
                     vals = {
@@ -252,7 +252,7 @@ class CrmSalespersonPlannerVisitTemplate(models.Model):
         action = self.env["ir.actions.act_window"]._for_xml_id(
             "crm_salesperson_planner.all_crm_salesperson_planner_visit_action"
         )
-        action["domain"] = [("id", "=", self.visit_ids.ids)]
+        action["domain"] = [("id", "in", self.visit_ids.ids)]
         action["context"] = {
             "default_partner_id": self.partner_id.id,
             "default_visit_template_id": self.id,

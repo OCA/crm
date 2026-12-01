@@ -31,6 +31,5 @@ class ResPartner(models.Model):
         action = self.env["ir.actions.act_window"]._for_xml_id(
             "crm_salesperson_planner.all_crm_salesperson_planner_visit_action"
         )
-        operator = "child_of" if self.is_company else "="
-        action["domain"] = [("partner_id", operator, self.id)]
+        action["domain"] = [("partner_id", "child_of", self.id)]
         return action

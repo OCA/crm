@@ -6,7 +6,7 @@ from datetime import timedelta
 from dateutil.relativedelta import relativedelta
 
 from odoo import Command, fields
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import new_test_user
 from odoo.tools import mute_logger
 
@@ -14,6 +14,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestCrmSalespersonPlannerVisitBase(BaseCommon):
+    _test_user_groups = ("sales_team.group_sale_manager", "base.group_partner_manager")
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -92,12 +94,63 @@ class TestCrmSalespersonPlannerVisitBase(BaseCommon):
             company_id=cls.env.company.id,
         )
 
+        cls.salesman_a = new_test_user(
+            cls.env, login="planner_salesman_a", groups="sales_team.group_sale_salesman"
+        )
+        cls.salesman_b = new_test_user(
+            cls.env, login="planner_salesman_b", groups="sales_team.group_sale_salesman"
+        )
+        cls.sales_manager = new_test_user(
+            cls.env,
+            login="planner_sales_manager",
+            groups="sales_team.group_sale_manager",
+        )
+
     @classmethod
     def get_default_groups(cls):
         return super().get_default_groups() | cls.quick_ref("base.group_system")
 
 
 class TestCrmSalespersonPlannerVisit(TestCrmSalespersonPlannerVisitBase):
+    def test_confirm_without_meeting_activity(self):
+        """The calendar event must not leave a Meeting activity on the visit."""
+        self.visit1.action_confirm()
+        self.assertTrue(self.visit1.calendar_event_id)
+        self.assertFalse(self.visit1.calendar_event_id.meeting_activity_ids)
+        self.assertFalse(self.visit1.activity_ids)
+
+    def test_user_id_domain_implied_salesman(self):
+        """Users that only get the salesman group through an implied group
+        (e.g. Sales / Administrator) can be selected as salesperson."""
+        for model in (
+            self.visit_model,
+            self.env["crm.salesperson.planner.visit.template"],
+        ):
+            domain = model._fields["user_id"].domain(model)
+            self.assertIn(self.sales_manager, self.env["res.users"].search(domain))
+
+    def test_salesman_access(self):
+        """A salesman reaches their own and unassigned visits only, an
+        all-leads user reaches every visit."""
+        visit_a, visit_b, unassigned = self.visit_model.create(
+            [
+                {"partner_id": self.partner1.id, "user_id": self.salesman_a.id},
+                {"partner_id": self.partner1.id, "user_id": self.salesman_b.id},
+                {"partner_id": self.partner1.id, "user_id": False},
+            ]
+        )
+        visits = visit_a | visit_b | unassigned
+        domain = [("id", "in", visits.ids)]
+        self.assertEqual(
+            self.visit_model.with_user(self.salesman_a).search(domain),
+            visit_a | unassigned,
+        )
+        self.assertEqual(
+            self.visit_model.with_user(self.sales_manager).search(domain), visits
+        )
+        with self.assertRaises(AccessError):
+            visit_b.with_user(self.salesman_a).write({"sequence": 5})
+
     def test_crm_salesperson_planner_visit(self):
         self.assertNotEqual(self.visit1.name, "/")
         self.assertEqual(self.visit1.state, "draft")
@@ -167,12 +220,12 @@ class TestCrmSalespersonPlannerVisit(TestCrmSalespersonPlannerVisitBase):
     def test_crm_salesperson_close_wiz_cancel_img(self):
         self.visit1.action_confirm()
         self.assertEqual(self.visit1.state, "confirm")
-        detail_image = b"R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+        detail_image = "R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
         self.config_close_wiz(
             "close", {"reason_id": self.cancel_img.id, "image": detail_image}
         )
         self.assertEqual(self.visit1.close_reason_id.id, self.cancel_img.id)
-        self.assertEqual(self.visit1.close_reason_image, detail_image)
+        self.assertEqual(self.visit1.close_reason_image.to_base64(), detail_image)
 
     def test_crm_salesperson_close_wiz_incident(self):
         self.visit1.action_confirm()
@@ -231,12 +284,34 @@ class TestCrmSalespersonPlannerVisit(TestCrmSalespersonPlannerVisitBase):
         with self.assertRaises(ValidationError):
             visit.action_done()
 
+    @mute_logger("odoo.models.unlink")
+    def test_action_draft(self):
+        with self.assertRaises(ValidationError):
+            self.visit1.action_draft()
+        self.visit1.action_confirm()
+        event = self.visit1.calendar_event_id
+        with self.assertRaises(ValidationError):
+            self.visit1.action_confirm()
+        self.visit1.action_done()
+        self.visit1.action_draft()
+        self.assertEqual(self.visit1.state, "draft")
+        self.assertFalse(event.exists())
+        self.assertFalse(self.visit1.calendar_event_id)
+
+    def test_close_visit_in_wrong_state(self):
+        self.visit1.action_confirm()
+        self.visit1.action_done()
+        with self.assertRaises(ValidationError):
+            self.visit1.action_cancel(self.cancel)
+        with self.assertRaises(ValidationError):
+            self.visit1.action_incident(self.incident)
+
 
 class TestResPartner(BaseCommon):
+    _test_user_groups = ("sales_team.group_sale_manager", "base.group_partner_manager")
+
     def test_action_view_salesperson_planner_visit(self):
-        partner = self.env["res.partner"].create(
-            {"name": "Test Partner", "is_company": True}
-        )
+        partner = self.env["res.partner"].create({"name": "Test Partner"})
 
         action = partner.action_view_salesperson_planner_visit()
 
@@ -246,8 +321,31 @@ class TestResPartner(BaseCommon):
         self.assertIn("form", action["view_mode"])
         self.assertIn("pivot", action["view_mode"])
 
+    def test_action_view_salesperson_planner_visit_contact(self):
+        company = self.env["res.partner"].create({"name": "Test Company"})
+        contact = self.env["res.partner"].create(
+            {"name": "Test Contact", "parent_id": company.id}
+        )
+
+        visit_model = self.env["crm.salesperson.planner.visit"]
+        company_visit, contact_visit = visit_model.create(
+            [{"partner_id": company.id}, {"partner_id": contact.id}]
+        )
+        # a company without VAT is not is_company anymore, but it still lists
+        # the visits of its contacts, like the visit counter does
+        company_action = company.action_view_salesperson_planner_visit()
+        contact_action = contact.action_view_salesperson_planner_visit()
+        self.assertEqual(
+            visit_model.search(company_action["domain"]), company_visit | contact_visit
+        )
+        self.assertEqual(visit_model.search(contact_action["domain"]), contact_visit)
+        self.assertEqual(company.salesperson_planner_visit_count, 2)
+        self.assertEqual(contact.salesperson_planner_visit_count, 1)
+
 
 class TestCalendarEvent(BaseCommon):
+    _test_user_groups = ("sales_team.group_sale_manager", "base.group_partner_manager")
+
     def test_write_user_id(self):
         event = self.env["calendar.event"].create({"name": "Test Event"})
 
@@ -260,6 +358,8 @@ class TestCalendarEvent(BaseCommon):
 
 
 class TestCrmSalespersonPlannerVisitTemplate(BaseCommon):
+    _test_user_groups = ("sales_team.group_sale_manager", "base.group_partner_manager")
+
     def test_partner_ids_constraint(self):
         template = self.env["crm.salesperson.planner.visit.template"].create(
             {
@@ -290,7 +390,7 @@ class TestCrmSalespersonPlannerVisitTemplate(BaseCommon):
         self.assertIsInstance(action, dict)
         self.assertEqual(action.get("type"), "ir.actions.act_window")
 
-        expected_domain = [("id", "=", template.visit_ids.ids)]
+        expected_domain = [("id", "in", template.visit_ids.ids)]
         self.assertEqual(action.get("domain"), expected_domain)
 
         expected_context = {
@@ -324,6 +424,8 @@ class TestCrmSalespersonPlannerVisitTemplate(BaseCommon):
 
 
 class TestCrmSalespersonPlannerVisitTemplateCreate(BaseCommon):
+    _test_user_groups = ("sales_team.group_sale_manager", "base.group_partner_manager")
+
     def test_default_date_to(self):
         wizard = self.env["crm.salesperson.planner.visit.template.create"].create({})
 
@@ -338,3 +440,13 @@ class TestCrmSalespersonPlannerVisitTemplateCreate(BaseCommon):
 
         expected_date = template.last_visit_date + timedelta(days=7)
         self.assertEqual(default_date_to, expected_date)
+
+    def test_date_to_in_the_past(self):
+        template = self.env["crm.salesperson.planner.visit.template"].create({})
+        wizard = (
+            self.env["crm.salesperson.planner.visit.template.create"]
+            .with_context(active_id=template.id)
+            .create({"date_to": fields.Date.today() - timedelta(days=1)})
+        )
+        with self.assertRaises(ValidationError):
+            wizard.create_visits()
