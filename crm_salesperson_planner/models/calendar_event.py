@@ -40,8 +40,10 @@ class CalendarEvent(models.Model):
     def _check_salesperson_visit(self):
         if not self.env.context.get("bypass_cancel_visit"):
             salesperson_visit_events = self.filtered(
-                lambda a: a.res_model == "crm.salesperson.planner.visit"
-                and a.salesperson_planner_visit_ids
+                lambda a: (
+                    a.res_model == "crm.salesperson.planner.visit"
+                    and a.salesperson_planner_visit_ids
+                )
             )
             if salesperson_visit_events:
                 error_msg = ""

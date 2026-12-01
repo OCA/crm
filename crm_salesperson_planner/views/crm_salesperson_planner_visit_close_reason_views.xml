@@ -3,8 +3,8 @@
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
     <record
-        model="ir.ui.view"
         id="crm_salesperson_planner_visit_close_reason_tree_view"
+        model="ir.ui.view"
     >
         <field name="name">CRM - Salesperson Planner Visit Close Reason Tree</field>
         <field name="model">crm.salesperson.planner.visit.close.reason</field>
@@ -18,8 +18,8 @@
         </field>
     </record>
     <record
-        model="ir.ui.view"
         id="crm_salesperson_planner_visit_close_reason_form_view"
+        model="ir.ui.view"
     >
         <field name="name">CRM - Salesperson Planner Visit Close Reason Form</field>
         <field name="model">crm.salesperson.planner.visit.close.reason</field>
@@ -44,8 +44,8 @@
         </field>
     </record>
     <record
-        model="ir.actions.act_window"
         id="crm_salesperson_planner_visit_close_reason_action"
+        model="ir.actions.act_window"
     >
         <field name="name">Close Reasons</field>
         <field name="res_model">crm.salesperson.planner.visit.close.reason</field>

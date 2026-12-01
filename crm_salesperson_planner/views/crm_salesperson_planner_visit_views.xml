@@ -2,7 +2,7 @@
 <!-- Copyright 2021 Sygel - Valentin Vinagre
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
-    <record model="ir.ui.view" id="crm_salesperson_planner_visit_tree_view">
+    <record id="crm_salesperson_planner_visit_tree_view" model="ir.ui.view">
         <field name="name">CRM - Salesperson Planner Visit Tree</field>
         <field name="model">crm.salesperson.planner.visit</field>
         <field name="arch" type="xml">
@@ -59,7 +59,7 @@
             </list>
         </field>
     </record>
-    <record model="ir.ui.view" id="crm_salesperson_planner_visit_form_view">
+    <record id="crm_salesperson_planner_visit_form_view" model="ir.ui.view">
         <field name="name">CRM - Salesperson Planner Visit Form</field>
         <field name="model">crm.salesperson.planner.visit</field>
         <field name="arch" type="xml">
@@ -73,18 +73,18 @@
                         invisible="state not in ['cancel','incident', 'done']"
                     />
                     <button
-                        name="action_confirm"
                         id="action_confirm"
-                        string="Confirm"
                         class="btn-primary"
+                        name="action_confirm"
+                        string="Confirm"
                         type="object"
                         invisible="state != 'draft'"
                     />
                     <button
-                        name="action_done"
                         id="action_done"
-                        string="Done"
                         class="btn-primary"
+                        name="action_done"
+                        string="Done"
                         type="object"
                         invisible="state != 'confirm'"
                     />
@@ -250,7 +250,7 @@
             </search>
         </field>
     </record>
-    <record model="ir.actions.act_window" id="my_crm_salesperson_planner_visit_action">
+    <record id="my_crm_salesperson_planner_visit_action" model="ir.actions.act_window">
         <field name="name">Visits</field>
         <field name="res_model">crm.salesperson.planner.visit</field>
         <field name="view_mode">list,form,pivot</field>
@@ -268,7 +268,7 @@
             </p>
         </field>
     </record>
-    <record model="ir.actions.act_window" id="all_crm_salesperson_planner_visit_action">
+    <record id="all_crm_salesperson_planner_visit_action" model="ir.actions.act_window">
         <field name="name">Visits</field>
         <field name="res_model">crm.salesperson.planner.visit</field>
         <field name="view_mode">list,form,pivot</field>
