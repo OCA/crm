@@ -39,7 +39,8 @@ class CrmLead(models.Model):
 
     def _get_read_group_stage_team_ids(self):
         """Hook for being able to change this behavior in children modules."""
-        return self.env.context.get("default_team_id") or []
+        team_id = self.env.context.get("default_team_id")
+        return [team_id] if team_id else []
 
     @api.model
     def _read_group_stage_ids(self, stages, domain):
@@ -58,7 +59,7 @@ class CrmLead(models.Model):
                 ("id", "in", stages.ids),
                 "|",
                 ("team_ids", "=", False),
-                ("team_ids", "in", [team_id]),
+                ("team_ids", "in", team_id),
             ]
         else:
             search_domain = ["|", ("id", "in", stages.ids), ("team_ids", "=", False)]
