@@ -3,7 +3,7 @@
 {
     "name": "CRM stage multiple teams ",
     "summary": "Allows multiple teams in crm stage",
-    "version": "18.0.1.0.3",
+    "version": "18.0.1.0.4",
     "development_status": "Alpha",
     "category": "Sales/CRM",
     "website": "https://github.com/OCA/crm",
