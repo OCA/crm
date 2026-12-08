@@ -1,10 +1,11 @@
 [project]
 name = "odoo-addons-oca-crm"
-version = "20.0.20261202.0"
+version = "20.0.20261208.0"
 dependencies = [
     "odoo-addon-crm_project_task==20.0.*",
     "odoo-addon-crm_stage_mail==20.0.*",
     "odoo-addon-crm_stage_probability==20.0.*",
+    "odoo-addon-crm_won_restrict_per_stage==20.0.*",
 ]
 classifiers=[
     "Programming Language :: Python",
