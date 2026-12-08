@@ -1,31 +1,27 @@
-## To Configure Default Project for the Module
+## Default project
 
-- Go to the General Settings > CRM > CRM
-- Select a default project for tasks in the "CRM State Project Task" field
+1. Go to **CRM > Configuration > Settings**.
+2. In the **CRM** section, set **CRM Stage Default Project**.
 
-## To Configure Tasks Templates
+Tasks created from stage templates are added to this project.
 
-Go to CRM > Configuration > Pipeline > Task Templates
+## Task templates
 
-- Press the "New" button to create a new record
-- Enter a Name
-- Select a CRM Stage for the task to be applied
-- Select a Default User for the Task in the Assigned field
+The **Task Templates** menu is available only in developer (debug) mode.
 
-Note: if the field is left blank, the current user will be applied by default
+1. Enable developer mode.
+2. Go to **CRM > Configuration > Pipeline > Task Templates**.
+3. Click **New**.
+4. Enter a name in **Task Name**.
+5. Select a stage in **Stage**.
+6. Optionally set **Assigned**. Leave it empty to create tasks with no assignee. The current user is only filled in when the template itself is created.
+7. Under **Deadline**, choose **Minutes**, **Hours**, **Days**, or **Weeks**, then set the delay. A delay of 0 uses the current date.
+8. Save.
 
-- Set the default deadline delay
-- Select the delay type (minutes/hours/days/weeks)
-- Set the amount of the delay
-- Save the Record
+## Stage tasks
 
-## To Configure Tasks for the Stage
-Go to CRM > Configuration > Pipeline > Task Templates
-
-- Select a record
-- In the "Tasks" field, add a new record
-- In the Task form view, write the task template
-
-Optional:
-
-- Enable "Validate Task Completion" to enforce: All stage tasks must be Done/Cancelled before pipeline progression
+1. Enable developer mode.
+2. Go to **CRM > Configuration > Pipeline > Stages**.
+3. Open a stage.
+4. Add templates in the template list on the stage form.
+5. Optionally enable **Validate Task Completion** so every task of that stage must be Done or Canceled before the lead can move on.

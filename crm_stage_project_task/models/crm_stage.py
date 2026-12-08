@@ -15,4 +15,11 @@ class CrmStage(models.Model):
     has_default_project = fields.Boolean(compute="_compute_has_default_project")
 
     def _compute_has_default_project(self):
-        self.write({"has_default_project": bool(self.env.company.stage_project_id)})
+        """Set whether the current company has a default CRM project.
+
+        Returns:
+            None
+        """
+        has_project = bool(self.env.company.stage_project_id)
+        for stage in self:
+            stage.has_default_project = has_project

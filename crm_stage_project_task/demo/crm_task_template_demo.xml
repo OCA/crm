@@ -7,7 +7,6 @@
         <field name="description">
             Create a new task
         </field>
-        <field name="user_ids" />
     </record>
 
 </odoo>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
 
-    <record id="res_config_settings_form_view" model="ir.ui.view">
-        <field name="name">res.config.settings.form.view</field>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form</field>
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="crm.res_config_settings_view_form" />
         <field name="arch" type="xml">
@@ -10,7 +10,7 @@
                 <setting
                     id="crm_state_project_task"
                     company_dependent="1"
-                    help="Set the default project for tasks created from CRM when switching between statuses"
+                    help="Set the default project for tasks created from CRM when switching between stages"
                 >
                     <field name="company_stage_project_id" />
                 </setting>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
 
-    <record id="crm_task_template_form_view" model="ir.ui.view">
-        <field name="name">crm.task.template.form.view</field>
+    <record id="crm_task_template_view_form" model="ir.ui.view">
+        <field name="name">crm.task.template.view.form</field>
         <field name="model">crm.task.template</field>
         <field name="arch" type="xml">
             <form>
@@ -57,8 +57,8 @@
         </field>
     </record>
 
-    <record id="crm_task_template_tree_view" model="ir.ui.view">
-        <field name="name">crm.task.template.tree.view</field>
+    <record id="crm_task_template_view_tree" model="ir.ui.view">
+        <field name="name">crm.task.template.view.tree</field>
         <field name="model">crm.task.template</field>
         <field name="arch" type="xml">
             <tree>
@@ -71,10 +71,10 @@
     </record>
 
 
-    <record id="action_crm_task_template" model="ir.actions.act_window">
+    <record id="crm_task_template_action" model="ir.actions.act_window">
         <field name="name">Task Templates</field>
         <field name="res_model">crm.task.template</field>
-        <field name="view_id" ref="crm_task_template_tree_view" />
+        <field name="view_id" ref="crm_task_template_view_tree" />
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Set a new task template for crm stage
@@ -89,9 +89,9 @@
 
 
     <menuitem
-        id="menu_crm_task_template"
+        id="crm_task_template_menu"
         name="Task Templates"
-        action="action_crm_task_template"
+        action="crm_task_template_action"
         parent="crm.menu_crm_config_lead"
         sequence="10"
         groups="base.group_no_one"

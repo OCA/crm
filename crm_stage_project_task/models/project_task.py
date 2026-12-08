@@ -6,8 +6,20 @@ from odoo.addons.project.models.project_task import CLOSED_STATES
 class ProjectTask(models.Model):
     _inherit = "project.task"
 
-    lead_id = fields.Many2one("crm.lead")
-    lead_stage_id = fields.Many2one("crm.stage")
+    lead_id = fields.Many2one(
+        "crm.lead",
+        compute="_compute_lead_id",
+        store=True,
+        readonly=False,
+        recursive=True,
+    )
+    lead_stage_id = fields.Many2one(
+        "crm.stage",
+        compute="_compute_lead_id",
+        store=True,
+        readonly=False,
+        recursive=True,
+    )
     crm_task_template_id = fields.Many2one("crm.task.template")
 
     def _has_closed_states(self) -> bool:
@@ -23,27 +35,41 @@ class ProjectTask(models.Model):
                 return False
         return True
 
-    @api.model
-    def _attach_subtask_to_lead(self, parent_id: int) -> dict:
-        """
-        Attach subtasks to a CRM lead if the parent has a lead_id set
-
-        Arguments:
-            parent_id (int): project task record id
-        Returns:
-            dict: vals dict with lead record id and crm stage record id
-        """
-        if parent_id:
-            parent = self.browse([parent_id]).exists()
-            if parent and parent.lead_id:
-                return {
-                    "lead_id": parent.lead_id.id,
-                    "lead_stage_id": parent.lead_stage_id.id,
-                }
-        return {}
-
     @api.model_create_multi
     def create(self, vals_list):
+        """Apply the parent lead on create when the parent is linked to one.
+
+        Stored computed fields keep an explicit create value, so the parent
+        lead must be forced into vals before insert.
+
+        Args:
+            vals_list (list): Create values for new tasks.
+
+        Returns:
+            project.task: Created tasks.
+        """
         for vals in vals_list:
-            vals.update(**self._attach_subtask_to_lead(vals.get("parent_id", False)))
+            parent = self.browse(vals.get("parent_id"))
+            if parent.lead_id:
+                vals["lead_id"] = parent.lead_id.id
+                vals["lead_stage_id"] = parent.lead_stage_id.id
         return super().create(vals_list)
+
+    @api.depends("parent_id", "parent_id.lead_id", "parent_id.lead_stage_id")
+    def _compute_lead_id(self):
+        """Copy the parent CRM lead when the parent is linked to one.
+
+        An explicit lead is kept when the parent has no lead. Changing the
+        parent later updates the lead the same way.
+
+        Returns:
+            None
+        """
+        for task in self:
+            parent = task.parent_id
+            if parent.lead_id:
+                task.lead_id = parent.lead_id
+                task.lead_stage_id = parent.lead_stage_id
+            else:
+                task.lead_id = task.lead_id
+                task.lead_stage_id = task.lead_stage_id

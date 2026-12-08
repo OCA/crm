@@ -2,7 +2,7 @@ from datetime import timedelta
 from typing import Any
 
 from odoo import Command, _, api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import ValidationError
 
 
 class CrmTaskTemplate(models.Model):
@@ -16,7 +16,7 @@ class CrmTaskTemplate(models.Model):
     user_ids = fields.Many2many(
         "res.users",
         string="Assigned",
-        default=lambda self: self.env.user,
+        default=lambda self: self._default_user_ids(),
         help="Assigned user by default",
     )
     task_ids = fields.One2many(
@@ -38,14 +38,36 @@ class CrmTaskTemplate(models.Model):
     )
     has_default_project = fields.Boolean(related="stage_id.has_default_project")
 
+    @api.model
+    def _default_user_ids(self):
+        """Return the current user as the default assignee.
+
+        Returns:
+            res.users: The current user.
+        """
+        return self.env.user
+
     @api.constrains("delay")
     def _check_delay(self):
+        """Reject a negative delay.
+
+        Raises:
+            ValidationError: If the delay is lower than zero.
+        """
         for record in self:
             if record.delay < 0:
-                raise UserError(_("The delay must be greater than or equal to 0!"))
+                raise ValidationError(
+                    _("The delay must be greater than or equal to 0!")
+                )
 
     @property
     def deadline(self):
+        """Return the task deadline computed from the delay.
+
+        Returns:
+            datetime: Current datetime when the delay is 0, otherwise the
+            current datetime plus the configured delay.
+        """
         self.ensure_one()
         now = fields.Datetime.now()
         if self.delay == 0:
@@ -82,8 +104,10 @@ class CrmTaskTemplate(models.Model):
 
         Args:
             lead (crm.lead): crm lead record
-        Returns:
 
+        Returns:
+            project.task: Created tasks, or an empty recordset when this
+            recordset has no templates.
         """
         task_vals_list = self._prepare_project_task_vals(lead)
         if not task_vals_list:

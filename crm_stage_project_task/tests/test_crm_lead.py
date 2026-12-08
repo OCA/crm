@@ -34,40 +34,69 @@ class TestCrmLeadFlow(TestCrmStageProjectTaskCommon):
         result = self.env["crm.lead"]._can_change_stage()
         self.assertTrue(result, "Result must be True")
 
-    def test_create_task_by_template01(self):
+    def test_can_change_stage_ignores_other_stage_tasks(self):
+        """Ignore open tasks that belong to another stage."""
         self.lead.stage_id = self.stage_team1_2
-        self.assertRecordValues(
-            self.lead.task_ids,
+        self.env["project.task"].create(
+            {
+                "name": "Other stage task",
+                "lead_id": self.lead.id,
+                "lead_stage_id": self.stage_team1_1.id,
+            }
+        )
+        self.lead.task_ids.filtered(
+            lambda task: task.lead_stage_id == self.lead.stage_id
+        ).write({"state": "1_done"})
+        self.assertTrue(
+            self.lead._can_change_stage(),
+            "Open tasks from another stage must not block the move.",
+        )
+
+    def test_create_task_by_template01(self):
+        """Create stage tasks on the company default project."""
+        self.lead.stage_id = self.stage_team1_2
+        self.assertEqual(
+            [(task.name, task.project_id) for task in self.lead.task_ids],
             [
-                {"name": "Test Task #1", "project_id": self.project_pigs.id},
-                {"name": "Test Task #2", "project_id": self.project_pigs.id},
+                ("Test Task #1", self.project_pigs),
+                ("Test Task #2", self.project_pigs),
             ],
+            "Both templates must create a task on the default project.",
         )
 
     def test_create_tasks_by_template02(self):
+        """Create stage tasks without a project when none is configured."""
         self.env.company.stage_project_id = False
         self.lead.stage_id = self.stage_team1_2
-        self.assertRecordValues(
-            self.lead.task_ids,
+        self.assertEqual(
+            [(task.name, task.project_id) for task in self.lead.task_ids],
             [
-                {"name": "Test Task #1", "project_id": False},
-                {"name": "Test Task #2", "project_id": False},
+                ("Test Task #1", self.env["project.project"]),
+                ("Test Task #2", self.env["project.project"]),
             ],
+            "Both templates must create a task with an empty project.",
         )
 
     def test_crm_lead_flow(self):
+        """Block the next stage until the current stage tasks are closed."""
         self.lead.stage_id = self.stage_team1_2
-        self.assertRecordValues(
-            self.lead.task_ids,
+        self.assertEqual(
+            [(task.name, task.project_id) for task in self.lead.task_ids],
             [
-                {"name": "Test Task #1", "project_id": self.project_pigs.id},
-                {"name": "Test Task #2", "project_id": self.project_pigs.id},
+                ("Test Task #1", self.project_pigs),
+                ("Test Task #2", self.project_pigs),
             ],
+            "Entering the stage must create both template tasks.",
         )
-        with self.assertRaises(UserError):
+        with self.assertRaises(
+            UserError,
+            msg="Open stage tasks must block the next stage.",
+        ):
             self.lead.stage_id = self.stage_team1_won
         self.lead.task_ids.write({"state": "1_done"})
         self.lead.stage_id = self.stage_team1_won
         self.assertEqual(
-            self.lead.stage_id, self.stage_team1_won, "Stages must be the same"
+            self.lead.stage_id,
+            self.stage_team1_won,
+            "The lead must move after its stage tasks are closed.",
         )

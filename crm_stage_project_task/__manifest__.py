@@ -18,4 +18,7 @@
         "views/crm_task_template_views.xml",
         "views/res_config_settings_views.xml",
     ],
+    "demo": [
+        "demo/crm_task_template_demo.xml",
+    ],
 }

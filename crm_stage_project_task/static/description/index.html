@@ -8,10 +8,11 @@
 
 /*
 :Author: David Goodger (goodger@python.org)
-:Id: $Id: html4css1.css 8954 2022-01-20 10:10:25Z milde $
+:Id: $Id: html4css1.css 9511 2024-01-13 09:50:07Z milde $
 :Copyright: This stylesheet has been placed in the public domain.
 
 Default cascading style sheet for the HTML output of Docutils.
+Despite the name, some widely supported CSS2 features are used.
 
 See https://docutils.sourceforge.io/docs/howto/html-stylesheets.html for how to
 customize this style sheet.
@@ -274,7 +275,7 @@ pre.literal-block, pre.doctest-block, pre.math, pre.code {
   margin-left: 2em ;
   margin-right: 2em }
 
-pre.code .ln { color: grey; } /* line numbers */
+pre.code .ln { color: gray; } /* line numbers */
 pre.code, code { background-color: #eeeeee }
 pre.code .comment, code .comment { color: #5C6576 }
 pre.code .keyword, code .keyword { color: #3B0D06; font-weight: bold }
@@ -300,7 +301,7 @@ span.option {
 span.pre {
   white-space: pre }
 
-span.problematic {
+span.problematic, pre.problematic {
   color: red }
 
 span.section-subtitle {
@@ -392,9 +393,9 @@ incomplete)</li>
 <ul class="simple">
 <li><a class="reference internal" href="#use-cases-context" id="toc-entry-1">Use Cases / Context</a></li>
 <li><a class="reference internal" href="#configuration" id="toc-entry-2">Configuration</a><ul>
-<li><a class="reference internal" href="#to-configure-default-project-for-the-module" id="toc-entry-3">To Configure Default Project for the Module</a></li>
-<li><a class="reference internal" href="#to-configure-tasks-templates" id="toc-entry-4">To Configure Tasks Templates</a></li>
-<li><a class="reference internal" href="#to-configure-tasks-for-the-stage" id="toc-entry-5">To Configure Tasks for the Stage</a></li>
+<li><a class="reference internal" href="#default-project" id="toc-entry-3">Default project</a></li>
+<li><a class="reference internal" href="#task-templates" id="toc-entry-4">Task templates</a></li>
+<li><a class="reference internal" href="#stage-tasks" id="toc-entry-5">Stage tasks</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#usage" id="toc-entry-6">Usage</a></li>
@@ -448,45 +449,41 @@ stages prematurely</li>
 </div>
 <div class="section" id="configuration">
 <h1><a class="toc-backref" href="#toc-entry-2">Configuration</a></h1>
-<div class="section" id="to-configure-default-project-for-the-module">
-<h2><a class="toc-backref" href="#toc-entry-3">To Configure Default Project for the Module</a></h2>
-<ul class="simple">
-<li>Go to the General Settings &gt; CRM &gt; CRM</li>
-<li>Select a default project for tasks in the “CRM State Project Task”
-field</li>
-</ul>
+<div class="section" id="default-project">
+<h2><a class="toc-backref" href="#toc-entry-3">Default project</a></h2>
+<ol class="arabic simple">
+<li>Go to <strong>CRM &gt; Configuration &gt; Settings</strong>.</li>
+<li>In the <strong>CRM</strong> section, set <strong>CRM Stage Default Project</strong>.</li>
+</ol>
+<p>Tasks created from stage templates are added to this project.</p>
 </div>
-<div class="section" id="to-configure-tasks-templates">
-<h2><a class="toc-backref" href="#toc-entry-4">To Configure Tasks Templates</a></h2>
-<p>Go to CRM &gt; Configuration &gt; Pipeline &gt; Task Templates</p>
-<ul class="simple">
-<li>Press the “New” button to create a new record</li>
-<li>Enter a Name</li>
-<li>Select a CRM Stage for the task to be applied</li>
-<li>Select a Default User for the Task in the Assigned field</li>
-</ul>
-<p>Note: if the field is left blank, the current user will be applied by
-default</p>
-<ul class="simple">
-<li>Set the default deadline delay</li>
-<li>Select the delay type (minutes/hours/days/weeks)</li>
-<li>Set the amount of the delay</li>
-<li>Save the Record</li>
-</ul>
+<div class="section" id="task-templates">
+<h2><a class="toc-backref" href="#toc-entry-4">Task templates</a></h2>
+<p>The <strong>Task Templates</strong> menu is available only in developer (debug) mode.</p>
+<ol class="arabic simple">
+<li>Enable developer mode.</li>
+<li>Go to <strong>CRM &gt; Configuration &gt; Pipeline &gt; Task Templates</strong>.</li>
+<li>Click <strong>New</strong>.</li>
+<li>Enter a name in <strong>Task Name</strong>.</li>
+<li>Select a stage in <strong>Stage</strong>.</li>
+<li>Optionally set <strong>Assigned</strong>. Leave it empty to create tasks with no
+assignee. The current user is only filled in when the template itself
+is created.</li>
+<li>Under <strong>Deadline</strong>, choose <strong>Minutes</strong>, <strong>Hours</strong>, <strong>Days</strong>, or
+<strong>Weeks</strong>, then set the delay. A delay of 0 uses the current date.</li>
+<li>Save.</li>
+</ol>
 </div>
-<div class="section" id="to-configure-tasks-for-the-stage">
-<h2><a class="toc-backref" href="#toc-entry-5">To Configure Tasks for the Stage</a></h2>
-<p>Go to CRM &gt; Configuration &gt; Pipeline &gt; Task Templates</p>
-<ul class="simple">
-<li>Select a record</li>
-<li>In the “Tasks” field, add a new record</li>
-<li>In the Task form view, write the task template</li>
-</ul>
-<p>Optional:</p>
-<ul class="simple">
-<li>Enable “Validate Task Completion” to enforce: All stage tasks must be
-Done/Cancelled before pipeline progression</li>
-</ul>
+<div class="section" id="stage-tasks">
+<h2><a class="toc-backref" href="#toc-entry-5">Stage tasks</a></h2>
+<ol class="arabic simple">
+<li>Enable developer mode.</li>
+<li>Go to <strong>CRM &gt; Configuration &gt; Pipeline &gt; Stages</strong>.</li>
+<li>Open a stage.</li>
+<li>Add templates in the template list on the stage form.</li>
+<li>Optionally enable <strong>Validate Task Completion</strong> so every task of that
+stage must be Done or Canceled before the lead can move on.</li>
+</ol>
 </div>
 </div>
 <div class="section" id="usage">
@@ -543,7 +540,9 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <div class="section" id="maintainers">
 <h2><a class="toc-backref" href="#toc-entry-11">Maintainers</a></h2>
 <p>This module is maintained by the OCA.</p>
-<a class="reference external image-reference" href="https://odoo-community.org"><img alt="Odoo Community Association" src="https://odoo-community.org/logo.png" /></a>
+<a class="reference external image-reference" href="https://odoo-community.org">
+<img alt="Odoo Community Association" src="https://odoo-community.org/logo.png" />
+</a>
 <p>OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.</p>

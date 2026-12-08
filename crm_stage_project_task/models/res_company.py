@@ -6,5 +6,5 @@ class ResCompany(models.Model):
 
     stage_project_id = fields.Many2one(
         "project.project",
-        string="CRM State Default Project",
+        string="CRM Stage Default Project",
     )

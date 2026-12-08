@@ -12,27 +12,40 @@ class CRMLead(models.Model):
     task_ids = fields.One2many("project.task", "lead_id")
 
     def _can_change_stage(self) -> bool:
-        """
-        Check update stage with tasks
+        """Return whether every lead may leave its current stage.
+
+        Open tasks of the current stage block the move, including tasks the
+        current user cannot read. Tasks of another stage do not.
+
+        Returns:
+            bool: True when the stage can change, False otherwise.
         """
         for record in self:
+            stage = record.stage_id
+            stage_tasks = record.sudo().task_ids.filtered(
+                lambda task, stage=stage: task.lead_stage_id == stage
+            )
             if (
                 record.stage_id.check_task_state
-                and not record.task_ids._has_closed_states()
+                and not stage_tasks._has_closed_states()
             ):
                 return False
         return True
 
     def _create_tasks_by_template(self):
-        """Create tasks by stage"""
+        """Create missing tasks from the current stage templates.
+
+        Templates already used on the lead are read with sudo, so tasks hidden
+        by record rules are not created again.
+
+        Returns:
+            None
+        """
         for record in self:
-            # Obtaining templates that have not yet been created
-            template_to_create = (
-                record.stage_id.task_template_ids - record.task_ids.crm_task_template_id
-            )
+            existing_templates = record.sudo().task_ids.crm_task_template_id
+            template_to_create = record.stage_id.task_template_ids - existing_templates
             if not template_to_create:
                 continue
-            # Creating tasks based on templates
             tasks = template_to_create.create_crm_tasks(record)
             _logger.info(
                 f"Tasks #ID {tasks.ids} were created for CRM lead #ID {record.id}"

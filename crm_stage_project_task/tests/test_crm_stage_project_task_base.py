@@ -7,6 +7,7 @@ from odoo.addons.project.tests.test_project_base import TestProjectCommon
 class TestCrmStageProjectTaskCommon(TestCrmCommon, TestProjectCommon):
     @classmethod
     def setUpClass(cls):
+        """Set the default project and the stage templates shared by tests."""
         super().setUpClass()
         cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
         cls.env.company.stage_project_id = cls.project_pigs
@@ -22,14 +23,15 @@ class TestCrmStageProjectTaskCommon(TestCrmCommon, TestProjectCommon):
         )
 
     def setUp(self):
+        """Create a lead, two tasks, and one template for each test."""
         super().setUp()
         self.lead = self.env["crm.lead"].create(
             {"name": "Lead With Tasks", "stage_id": self.stage_team1_1.id}
         )
         self.task_1, self.task_2 = self.env["project.task"].create(
             [
-                {"name": "Task #1"},
-                {"name": "Task #2"},
+                {"name": "Task #1", "project_id": self.project_pigs.id},
+                {"name": "Task #2", "project_id": self.project_pigs.id},
             ]
         )
         self.tasks = self.task_1 | self.task_2
