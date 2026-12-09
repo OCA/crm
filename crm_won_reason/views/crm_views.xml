@@ -40,7 +40,7 @@
                     class="oe_highlight"
                     data-hotkey="w"
                     title="Mark as won"
-                    invisible="not active or probability == 100 or type == 'lead'"
+                    invisible="won_status == 'won' or type == 'lead' or not active"
                 />
             </xpath>
         </field>

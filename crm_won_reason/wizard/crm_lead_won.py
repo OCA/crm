@@ -10,7 +10,6 @@ class CrmLeadReason(models.TransientModel):
 
     won_reason_id = fields.Many2one(
         "crm.lost.reason",
-        "Won Reason",
         domain="[('reason_type', 'in', (False, 'won'))]",
     )
 

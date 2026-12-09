@@ -3,14 +3,14 @@
 
 {
     "name": "CRM won reason",
-    "version": "18.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Customer Relationship Management",
     "author": "Camptocamp, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/crm",
     "license": "AGPL-3",
     "depends": ["crm"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "wizard/crm_lead_won.xml",
         "views/crm_views.xml",
     ],
