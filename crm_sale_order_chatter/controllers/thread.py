@@ -1,7 +1,6 @@
 # Copyright 2026 Semper-Connect
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo import http
-from odoo.exceptions import AccessError
 from odoo.http import request
 from odoo.osv import expression
 
@@ -31,18 +30,7 @@ class ThreadController(MailThreadController):
                 around=around,
                 limit=limit,
             )
-        try:
-            thread_id = int(thread_id)
-        except (TypeError, ValueError):
-            return super().mail_thread_messages(
-                thread_model,
-                thread_id,
-                search_term=search_term,
-                before=before,
-                after=after,
-                around=around,
-                limit=limit,
-            )
+        thread_id = int(thread_id)
         thread = request.env[thread_model].browse(thread_id).exists()
         if not thread:
             return super().mail_thread_messages(
@@ -57,22 +45,19 @@ class ThreadController(MailThreadController):
         thread.check_access("read")
         thread_keys = [(thread_model, thread.id)]
         if thread_model == "crm.lead":
-            try:
-                orders = request.env["sale.order"].search(
-                    [("opportunity_id", "=", thread.id)]
-                )
-            except AccessError:
-                orders = request.env["sale.order"]
-            thread_keys.extend(("sale.order", order.id) for order in orders)
+            sale_order_model = request.env["sale.order"]
+            if sale_order_model.has_access("read"):
+                orders = sale_order_model.search([("opportunity_id", "=", thread.id)])
+                thread_keys.extend(("sale.order", order.id) for order in orders)
         elif thread.opportunity_id:
-            try:
-                opportunity = request.env["crm.lead"].search(
+            lead_model = request.env["crm.lead"]
+            if lead_model.has_access("read"):
+                opportunity = lead_model.search(
                     [("id", "=", thread.opportunity_id.id)], limit=1
                 )
-            except AccessError:
-                opportunity = request.env["crm.lead"]
-            if opportunity:
-                thread_keys.append(("crm.lead", opportunity.id))
+                thread_keys.extend(
+                    ("crm.lead", opportunity.id) for opportunity in opportunity
+                )
         if len(thread_keys) == 1:
             return super().mail_thread_messages(
                 thread_model,
@@ -103,8 +88,7 @@ class ThreadController(MailThreadController):
             limit=limit,
         )
         messages = result.pop("messages")
-        if not request.env.user._is_public():
-            messages.set_message_done()
+        messages.set_message_done()
         return {
             **result,
             "data": Store(messages, for_current_user=True).get_result(),
