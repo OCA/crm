@@ -2,32 +2,23 @@
 CRM Sale Order Shared Chatter
 ==============================
 
-This addon makes the chatter of a linked opportunity and the chatters of its
-quotations and sales orders accessible from both sides. It reuses the native
-Odoo chatter components and the existing ``mail.thread`` records. Messages
-and attachments are not copied or duplicated.
+This addon augments Odoo's existing chatter message fetch for CRM opportunities
+and their linked quotations/sales orders. The native chatter component and
+composer are unchanged. The same timeline includes the messages of the
+opportunity and linked sales documents.
 
-Usage
-=====
+Messages and attachments remain attached to their original records. Nothing
+is copied or moved. Odoo's native clickable message-source indicator links a
+related message back to its opportunity or quotation/order. Posting from a
+form continues to post to the record currently open.
 
-Install this addon together with ``sale_crm``.
-
-* On a quotation or sales order linked to an opportunity, open the
-  **Opportunity Conversation** tab to view and post on the opportunity's
-  existing chatter.
-* On an opportunity, open **Linked Order Conversations** to view the native
-  chatter of each linked quotation or sales order.
-* The normal chatter of each record remains in place for its own messages,
-  activities, and tracking events.
-
-Each conversation remains attached to its original record. A message sent from
-the shared opportunity panel is posted once on the opportunity; a message sent
-from a linked-order panel is posted once on that order. All quotations and
-orders linked to the same opportunity can see the opportunity conversation.
+* In a quotation or sales-order chatter, messages from the linked opportunity
+  and that document appear together.
+* In an opportunity chatter, messages from the opportunity and all accessible
+  linked quotations/sales orders appear together.
 
 Security
 ========
 
-The shared panels access linked records using the current user's normal access
-rights and record rules. They do not use ``sudo``. Users must be allowed to
-read the corresponding opportunity or sales order to use its chatter.
+Only related records readable under the current user's access rights and
+record rules are included. The addon does not use ``sudo``.
