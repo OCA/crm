@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="crm_sale_order_chatter.RelatedChatterField">
+        <div class="o_crm_related_chatter_field">
+            <t t-if="activeThread">
+                <div t-if="threads.length &gt; 1" class="mb-2">
+                    <label class="form-label" for="crm_related_chatter_order">
+                        Related order
+                    </label>
+                    <select
+                        id="crm_related_chatter_order"
+                        class="form-select"
+                        t-att-value="activeThread.id"
+                        t-on-change="onThreadSelected"
+                    >
+                        <option
+                            t-foreach="threads"
+                            t-as="thread"
+                            t-key="thread.id"
+                            t-att-value="thread.id"
+                            t-esc="thread.title"
+                        />
+                    </select>
+                </div>
+                <section class="o_crm_related_chatter_thread">
+                    <h4
+                        class="o_crm_related_chatter_title"
+                        t-esc="activeThread.title"
+                    />
+                    <Chatter
+                        threadModel="threadModel"
+                        threadId="activeThread.id"
+                        t-key="activeThread.id"
+                    />
+                </section>
+            </t>
+            <t t-else="">
+                <div class="alert alert-info" role="status">
+                    No linked record is available for this conversation.
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
