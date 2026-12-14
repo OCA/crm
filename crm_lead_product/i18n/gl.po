@@ -6,235 +6,279 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: crm_lead_product
 #: model:ir.model,name:crm_lead_product.model_crm_product_report
+#, fuzzy
 msgid "CRM Pipeline by Product Analysis"
-msgstr ""
+msgstr "Pipeline do CRM por análise de produto"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__campaign_id
+#, fuzzy
 msgid "Campaing"
-msgstr ""
+msgstr "Campaña"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__category_id
+#, fuzzy
 msgid "Category"
-msgstr ""
+msgstr "Categoría"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__date_closed
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Closed Date"
-msgstr ""
+msgstr "Data de peche"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__company_id
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__partner_name
+#, fuzzy
 msgid "Contact Name"
-msgstr ""
+msgstr "Nome do contacto"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__date_conversion
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Conversion Date"
-msgstr ""
+msgstr "Data de conversión"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Conversion Date from Lead to Opportunity"
-msgstr ""
+msgstr "Data de conversión de lead a oportunidade"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__country_id
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Country"
-msgstr ""
+msgstr "País"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__create_date
+#, fuzzy
 msgid "Create Date"
-msgstr ""
+msgstr "Data de creación"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Creation Date"
-msgstr ""
+msgstr "Data de creación"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Date Closed"
-msgstr ""
+msgstr "Data de peche"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__date_deadline
+#, fuzzy
 msgid "Deadline Date"
-msgstr ""
+msgstr "Data límite"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__name
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__display_name
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Expected Closing"
-msgstr ""
+msgstr "Peche previsto"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__expected_revenue
+#, fuzzy
 msgid "Expected Revenue"
-msgstr ""
+msgstr "Ingresos esperados"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__expected_revenue
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.view_tree_lead_line
+#, fuzzy
 msgid "Expected revenue"
-msgstr ""
+msgstr "Ingresos previstos"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Extended Filters"
-msgstr ""
+msgstr "Filtros avanzados"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__id
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line____last_update
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__lead_id
 #: model:ir.model.fields.selection,name:crm_lead_product.selection__crm_product_report__type__lead
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Lead"
-msgstr ""
+msgstr "Iniciativa"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead__lead_line_ids
+#, fuzzy
 msgid "Lead Lines"
-msgstr ""
+msgstr "Liñas de iniciativa"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__name
+#, fuzzy
 msgid "Lead Name"
-msgstr ""
+msgstr "Nome da iniciativa"
 
 #. module: crm_lead_product
 #: model:ir.model,name:crm_lead_product.model_crm_lead
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__lead_id
+#, fuzzy
 msgid "Lead/Opportunity"
-msgstr ""
+msgstr "Iniciativa/Oportunidade"
 
 #. module: crm_lead_product
 #: model:ir.model,name:crm_lead_product.model_crm_lead_line
+#, fuzzy
 msgid "Line in CRM Lead"
-msgstr ""
+msgstr "Liña de iniciativa do CRM"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Lost"
-msgstr ""
+msgstr "Perdido"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__lost_reason
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Lost Reason"
-msgstr ""
+msgstr "Razón de perda"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "My Opportunities"
-msgstr ""
+msgstr "As miñas oportunidades"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Open"
-msgstr ""
+msgstr "Aberto"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__date_open
+#, fuzzy
 msgid "Open Date"
-msgstr ""
+msgstr "Data de apertura"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Opportunities Analysis"
-msgstr ""
+msgstr "Análise de oportunidades"
 
 #. module: crm_lead_product
 #: model:ir.model.fields.selection,name:crm_lead_product.selection__crm_product_report__type__opportunity
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Opportunity"
-msgstr ""
+msgstr "Oportunidade"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__partner_id
+#, fuzzy
 msgid "Partner/Customer"
-msgstr ""
+msgstr "Empresa/Cliente"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_graph
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_pivot
+#, fuzzy
 msgid "Pipeline Analysis"
-msgstr ""
+msgstr "Análise do fluxo"
 
 #. module: crm_lead_product
 #: model_terms:ir.actions.act_window,help:crm_lead_product.crm_product_report_action
+#, fuzzy
 msgid ""
 "Pipeline Analysis gives you an instant access to\n"
 "your opportunities with information such as the expected revenue, planned cost,\n"
@@ -242,116 +286,142 @@ msgid ""
 "mainly used by the sales manager in order to do the periodic review with the\n"
 "teams of the sales pipeline."
 msgstr ""
+"A análise do pipeline dá acceso instantáneo ás súas oportunidades con "
+"información como os ingresos esperados, o custo previsto, os prazos "
+"incumpridos ou o número de interaccións por oportunidade. Este informe "
+"utilízao principalmente o xerente de vendas co fin de realizar a revisión "
+"periódica cos equipos do pipeline de vendas."
 
 #. module: crm_lead_product
 #: model:ir.actions.act_window,name:crm_lead_product.crm_product_report_action
+#, fuzzy
 msgid "Pipeline by Product Analysis"
-msgstr ""
+msgstr "Pipeline por análise de produto"
 
 #. module: crm_lead_product
 #: model:ir.ui.menu,name:crm_lead_product.crm_product_report_menu
+#, fuzzy
 msgid "Pipeline by product"
-msgstr ""
+msgstr "Pipeline por produto"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__planned_revenue
+#, fuzzy
 msgid "Planned Revenue"
-msgstr ""
+msgstr "Ingreso previsto"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__planned_revenue
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.view_tree_lead_line
+#, fuzzy
 msgid "Planned revenue"
-msgstr ""
+msgstr "Ingresos previstos"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__price_unit
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.view_tree_lead_line
+#, fuzzy
 msgid "Price Unit"
-msgstr ""
+msgstr "Unidade de prezo"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__probability
+#, fuzzy
 msgid "Probability"
-msgstr ""
+msgstr "Probabilidade"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__product_id
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__product_id
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__category_id
+#, fuzzy
 msgid "Product Category"
-msgstr ""
+msgstr "Categoría de produto"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__product_qty
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__product_qty
+#, fuzzy
 msgid "Product Quantity"
-msgstr ""
+msgstr "Cantidade de produto"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__product_tmpl_id
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__product_tmpl_id
+#, fuzzy
 msgid "Product Template"
-msgstr ""
+msgstr "Modelo de produto"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_lead_view_form
+#, fuzzy
 msgid "Products"
-msgstr ""
+msgstr "Produtos"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.view_tree_lead_line
+#, fuzzy
 msgid "Quantity"
-msgstr ""
+msgstr "Cantidade"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__team_id
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Sales Team"
-msgstr ""
+msgstr "Equipo de vendas"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__user_id
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Salesperson"
-msgstr ""
+msgstr "Comercial"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Show only lead"
-msgstr ""
+msgstr "Mostrar só iniciativas"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Show only opportunity"
-msgstr ""
+msgstr "Mostrar só oportunidades"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__stage_id
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Stage"
-msgstr ""
+msgstr "Etapa"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_product_report__type
+#, fuzzy
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,help:crm_lead_product.field_crm_product_report__type
+#, fuzzy
 msgid "Type is used to separate Leads and Opportunities"
-msgstr ""
+msgstr "O tipo utilízase para separar iniciativas e oportunidades"
 
 #. module: crm_lead_product
 #: model:ir.model.fields,field_description:crm_lead_product.field_crm_lead_line__uom_id
+#, fuzzy
 msgid "Unit of Measure"
-msgstr ""
+msgstr "Unidade de medida"
 
 #. module: crm_lead_product
 #: model_terms:ir.ui.view,arch_db:crm_lead_product.crm_opportunity_report_view_search
+#, fuzzy
 msgid "Won"
-msgstr ""
+msgstr "Gañado"
