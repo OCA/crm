@@ -9,41 +9,49 @@ msgstr ""
 "Project-Id-Version: Odoo Server 9.0c\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2018-03-13 03:59+0000\n"
-"PO-Revision-Date: 2018-03-13 03:59+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2018\n"
+"PO-Revision-Date: 2026-12-14 17:46+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,help:crm_phonecall_planner.field_crm_phonecall_planner__repeat_calls
+#, fuzzy
 msgid ""
 "Allow repeated calls for the same partner, campaign, medium and source "
 "combination?"
 msgstr ""
+"Permitir chamadas repetidas para a mesma combinación de contacto, campaña, "
+"medio e fonte?"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__name
+#, fuzzy
 msgid "Call Summary"
-msgstr ""
+msgstr "Resumo da chamada"
 
 #. module: crm_phonecall_planner
 #: model_terms:ir.ui.view,arch_db:crm_phonecall_planner.crm_phonecall_plan_view_form
+#, fuzzy
 msgid "Call details"
-msgstr ""
+msgstr "Detalles da chamada"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__duration
+#, fuzzy
 msgid "Call duration"
-msgstr ""
+msgstr "Duración da chamada"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__campaign_id
+#, fuzzy
 msgid "Campaign"
-msgstr ""
+msgstr "Campaña"
 
 #. module: crm_phonecall_planner
 #: model_terms:ir.ui.view,arch_db:crm_phonecall_planner.crm_phonecall_plan_view_form
@@ -62,33 +70,39 @@ msgstr "Creado en"
 
 #. module: crm_phonecall_planner
 #: model_terms:ir.ui.view,arch_db:crm_phonecall_planner.crm_phonecall_plan_view_form
+#, fuzzy
 msgid "Criteria"
-msgstr ""
+msgstr "Criterios"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__days_gap
+#, fuzzy
 msgid "Days Gap"
-msgstr ""
+msgstr "Días de separación"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__end
+#, fuzzy
 msgid "End"
-msgstr ""
+msgstr "Fin"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,help:crm_phonecall_planner.field_crm_phonecall_planner__res_partner_domain
+#, fuzzy
 msgid "Filter the parters that will get a scheduled call."
-msgstr ""
+msgstr "Filtrar os contactos aos que se lles programará algunha chamada."
 
 #. module: crm_phonecall_planner
 #: model_terms:ir.ui.view,arch_db:crm_phonecall_planner.crm_phonecall_plan_view_form
+#, fuzzy
 msgid "Generate planning"
-msgstr ""
+msgstr "Xerar planificación"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__id
@@ -112,120 +126,151 @@ msgstr "Última actualización"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,help:crm_phonecall_planner.field_crm_phonecall_planner__duration
+#, fuzzy
 msgid "Leave this free time between phone calls."
-msgstr ""
+msgstr "Deixar este tempo libre entre chamadas telefónicas."
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__medium_id
+#, fuzzy
 msgid "Medium"
-msgstr ""
+msgstr "Medio"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__res_partner_domain
+#, fuzzy
 msgid "Partners filter"
-msgstr ""
+msgstr "Filtro para contactos"
 
 #. module: crm_phonecall_planner
 #: model:ir.model,name:crm_phonecall_planner.model_crm_phonecall_planner
+#, fuzzy
 msgid "Phonecall planner"
-msgstr ""
+msgstr "Planificador de chamadas telefónicas"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__planned_calls
+#, fuzzy
 msgid "Planned Calls"
-msgstr ""
+msgstr "Chamadas planificadas"
 
 #. module: crm_phonecall_planner
 #: model:ir.actions.act_window,name:crm_phonecall_planner.crm_phonecall_planner_open
 #: model:ir.ui.menu,name:crm_phonecall_planner.crm_phonecall_planner_menu
+#, fuzzy
 msgid "Planner"
-msgstr ""
+msgstr "Roteiro"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__repeat_calls
+#, fuzzy
 msgid "Repeat Calls"
-msgstr ""
+msgstr "Repetir chamadas"
 
 #. module: crm_phonecall_planner
 #: model_terms:ir.ui.view,arch_db:crm_phonecall_planner.crm_phonecall_plan_view_form
+#, fuzzy
 msgid "Repetition"
-msgstr ""
+msgstr "Repetición"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__user_id
+#, fuzzy
 msgid "Responsible"
-msgstr ""
+msgstr "Responsable"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__team_id
+#, fuzzy
 msgid "Sales Team"
-msgstr ""
+msgstr "Equipo de vendas"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,help:crm_phonecall_planner.field_crm_phonecall_planner__start
+#, fuzzy
 msgid ""
 "Schedule calls from this moment. The time you select will be used as the "
 "plan starting time for each day in the range."
 msgstr ""
+"Planificar chamadas desde este momento. A hora que seleccione utilizarase "
+"como hora de comezo da planificación para cada día dentro do intervalo."
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,help:crm_phonecall_planner.field_crm_phonecall_planner__end
+#, fuzzy
 msgid ""
 "Schedule calls until this moment. The time you select will be used as the "
 "plan ending time for each day in the range."
 msgstr ""
+"Planificar chamadas ata este momento. A hora que seleccione utilizarase como "
+"hora de finalización da planificación para cada día dentro do intervalo."
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,help:crm_phonecall_planner.field_crm_phonecall_planner__days_gap
+#, fuzzy
 msgid "Schedule one call each X days to the same partner."
-msgstr ""
+msgstr "Planificar unha chamada cada X días para o mesmo contacto."
 
 #. module: crm_phonecall_planner
 #: model_terms:ir.ui.view,arch_db:crm_phonecall_planner.crm_phonecall_plan_view_form
+#, fuzzy
 msgid "Scheduling"
-msgstr ""
+msgstr "Horarios"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__source_id
+#, fuzzy
 msgid "Source"
-msgstr ""
+msgstr "Orixe"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__start
+#, fuzzy
 msgid "Start"
-msgstr ""
+msgstr "Iniciar"
 
 #. module: crm_phonecall_planner
 #: code:addons/crm_phonecall_planner/wizards/crm_phonecall_planner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Starting date must be less than ending date"
-msgstr ""
+msgstr "A data de comezo debe ser anterior á de finalización"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,field_description:crm_phonecall_planner.field_crm_phonecall_planner__tag_ids
+#, fuzzy
 msgid "Tags"
-msgstr ""
+msgstr "Etiquetas"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,help:crm_phonecall_planner.field_crm_phonecall_planner__campaign_id
+#, fuzzy
 msgid ""
 "This is a name that helps you keep track of your different campaign efforts, "
 "e.g. Fall_Drive, Christmas_Special"
 msgstr ""
+"Este é un nome que lle axuda a facer seguimento dos seus esforzos en "
+"diferentes campañas, por exemplo, Fall_Drive, Christmas_Special"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,help:crm_phonecall_planner.field_crm_phonecall_planner__medium_id
+#, fuzzy
 msgid "This is the method of delivery, e.g. Postcard, Email, or Banner Ad"
 msgstr ""
+"Este é o método de entrega. Por exemplo: correo postal, correo electrónico, "
+"publicidade web"
 
 #. module: crm_phonecall_planner
 #: model:ir.model.fields,help:crm_phonecall_planner.field_crm_phonecall_planner__source_id
+#, fuzzy
 msgid ""
 "This is the source of the link, e.g. Search Engine, another domain, or name "
 "of email list"
 msgstr ""
+"Esta é a fonte da ligazón, por exemplo: motor de busca, outro dominio, ou "
+"nome en listas de correo electrónico"
 
 #. module: crm_phonecall_planner
 #: model_terms:ir.ui.view,arch_db:crm_phonecall_planner.crm_phonecall_plan_view_form
+#, fuzzy
 msgid "Times"
-msgstr ""
+msgstr "Horas"
