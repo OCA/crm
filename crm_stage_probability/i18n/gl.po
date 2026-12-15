@@ -6,173 +6,214 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: crm_stage_probability
 #: model_terms:ir.ui.view,arch_db:crm_stage_probability.crm_lead_view_form_inherit
+#, fuzzy
 msgid "% (According to stage)"
-msgstr ""
+msgstr "% (segundo a etapa)"
 
 #. module: crm_stage_probability
 #: model_terms:ir.ui.view,arch_db:crm_stage_probability.crm_lead_view_form_inherit
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-gear\" role=\"img\" title=\"Switch to stage probability\" "
 "aria-label=\"Switch to stage probability\"/>"
 msgstr ""
+"<i class=\"fa fa-gear\" role=\"img\" title=\"Cambiar á probabilidade da "
+"etapa\" aria-label=\"Cambiar á probabilidade da etapa\"/>"
 
 #. module: crm_stage_probability
 #: model_terms:ir.ui.view,arch_db:crm_stage_probability.view_crm_lead_stage_probability_update
+#, fuzzy
 msgid "All the Leads and opportunities on following stages will be updated."
-msgstr ""
+msgstr "Todas as iniciativas e oportunidades nesta etapa actualizaranse."
 
 #. module: crm_stage_probability
 #: model:ir.model,name:crm_stage_probability.model_crm_stage
+#, fuzzy
 msgid "CRM Stages"
-msgstr ""
+msgstr "Etapas do CRM"
 
 #. module: crm_stage_probability
 #: model:ir.model,name:crm_stage_probability.model_crm_lead_stage_probability_update_line
+#, fuzzy
 msgid "CRM leads stages to updates"
-msgstr ""
+msgstr "Liña de actualización da probabilidade da etapa de iniciativa do CRM"
 
 #. module: crm_stage_probability
 #: model_terms:ir.ui.view,arch_db:crm_stage_probability.view_crm_lead_stage_probability_update
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_stage__on_change
+#, fuzzy
 msgid "Change Probability Automatically"
-msgstr ""
+msgstr "Cambio automático de probabilidade"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update__create_uid
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update_line__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update__create_date
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update_line__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update__crm_stage_update_ids
+#, fuzzy
 msgid "Crm Stage Update"
-msgstr ""
+msgstr "Actualización da etapa do CRM"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update__display_name
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update_line__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: crm_stage_probability
 #. odoo-python
 #: code:addons/crm_stage_probability/wizard/crm_lead_stage_probability_update.py:0
+#, fuzzy
 msgid ""
 "Following stages must be set as 'Change Probability Automatically' in order to update their related leads:\n"
 "\n"
 "%s"
 msgstr ""
+"As seguintes etapas deben configurarse como \"Cambiar a probabilidade "
+"automaticamente\" para actualizar as súas iniciativas relacionadas:\n"
+"\n"
+"%s"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update__id
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update_line__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead__is_stage_probability
+#, fuzzy
 msgid "Is Stage Probability"
-msgstr ""
+msgstr "É probabilidade de etapa"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update__write_uid
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update_line__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update__write_date
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update_line__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: crm_stage_probability
 #: model:ir.model,name:crm_stage_probability.model_crm_lead
+#, fuzzy
 msgid "Lead/Opportunity"
-msgstr ""
+msgstr "Iniciativa/Oportunidade"
 
 #. module: crm_stage_probability
 #: model_terms:ir.ui.view,arch_db:crm_stage_probability.view_crm_lead_stage_probability_update
+#, fuzzy
 msgid "Leads probability mass update"
-msgstr ""
+msgstr "Actualización masiva da probabilidade de iniciativas"
 
 #. module: crm_stage_probability
 #: model:ir.model,name:crm_stage_probability.model_crm_lead_stage_probability_update
+#, fuzzy
 msgid "Mass update of crm lead probability according to stage"
-msgstr ""
+msgstr "Actualización masiva da probabilidade de iniciativas segundo a etapa"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update_line__lead_count
+#, fuzzy
 msgid "No of leads"
-msgstr ""
+msgstr "Nº de iniciativas"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead__probability
+#, fuzzy
 msgid "Probability"
-msgstr ""
+msgstr "Probabilidade"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead__stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_stage__probability
+#, fuzzy
 msgid "Probability (%)"
-msgstr ""
+msgstr "Probabilidade (%)"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,help:crm_stage_probability.field_crm_stage__on_change
+#, fuzzy
 msgid ""
 "Setting this stage will change the probability automatically on the "
 "opportunity."
 msgstr ""
+"Ao establecer esta etapa, a probabilidade da oportunidade cambiará "
+"automaticamente."
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update_line__stage_id
+#, fuzzy
 msgid "Stage"
-msgstr ""
+msgstr "Etapa"
 
 #. module: crm_stage_probability
 #: model:ir.model.constraint,message:crm_stage_probability.constraint_crm_stage_check_probability
+#, fuzzy
 msgid "The probability should be between 0% and 100%!"
-msgstr ""
+msgstr "A probabilidade debe estar entre 0% e 100%!"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,help:crm_stage_probability.field_crm_lead__stage_probability
 #: model:ir.model.fields,help:crm_stage_probability.field_crm_stage__probability
+#, fuzzy
 msgid ""
 "This percentage depicts the default/average probability of the Case for this"
 " stage to be a success"
 msgstr ""
+"Esta porcentaxe representa a probabilidade predeterminada/media do caso para "
+"que esta etapa sexa un éxito"
 
 #. module: crm_stage_probability
 #: model:ir.actions.act_window,name:crm_stage_probability.action_crm_lead_stage_probability_update
+#, fuzzy
 msgid "Update leads probability"
-msgstr ""
+msgstr "Actualizar probabilidade de iniciativas"
 
 #. module: crm_stage_probability
 #: model_terms:ir.ui.view,arch_db:crm_stage_probability.view_crm_lead_stage_probability_update
+#, fuzzy
 msgid "Update probabilities"
-msgstr ""
+msgstr "Actualizar probabilidades"
 
 #. module: crm_stage_probability
 #: model:ir.model.fields,field_description:crm_stage_probability.field_crm_lead_stage_probability_update_line__wizard_id
+#, fuzzy
 msgid "Wizard"
-msgstr ""
+msgstr "Asistente"
