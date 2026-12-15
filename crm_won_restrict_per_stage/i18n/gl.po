@@ -6,32 +6,38 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: crm_won_restrict_per_stage
 #: model:ir.model,name:crm_won_restrict_per_stage.model_crm_stage
+#, fuzzy
 msgid "CRM Stages"
-msgstr ""
+msgstr "Etapas do CRM"
 
 #. module: crm_won_restrict_per_stage
 #: model:ir.model,name:crm_won_restrict_per_stage.model_crm_lead
+#, fuzzy
 msgid "Lead/Opportunity"
-msgstr ""
+msgstr "Iniciativa/Oportunidade"
 
 #. module: crm_won_restrict_per_stage
 #: model:ir.model.fields,field_description:crm_won_restrict_per_stage.field_crm_lead__show_won_button
 #: model:ir.model.fields,field_description:crm_won_restrict_per_stage.field_crm_stage__show_won_button
+#, fuzzy
 msgid "Show Won Button"
-msgstr ""
+msgstr "Mostrar botón Gañado"
 
 #. module: crm_won_restrict_per_stage
 #. odoo-python
 #: code:addons/crm_won_restrict_per_stage/models/crm_lead.py:0
+#, fuzzy
 msgid "You can't change to this stage from the current stage."
-msgstr ""
+msgstr "Non pode cambiar a esta etapa desde a etapa actual."
