@@ -6,142 +6,172 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: crm_project_task
 #: model:ir.model.fields,field_description:crm_project_task.field_crm_lead__task_count
+#, fuzzy
 msgid "#Task"
-msgstr ""
+msgstr "#Tarefa"
 
 #. module: crm_project_task
 #: model_terms:ir.ui.view,arch_db:crm_project_task.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "By default this project will be selected to create task from lead / "
 "opportunity"
 msgstr ""
+"De forma predeterminada este proxecto será seleccionado para crear a tarefa "
+"desde a iniciativa/oportunidade"
 
 #. module: crm_project_task
 #: model_terms:ir.ui.view,arch_db:crm_project_task.wizard_crm_create_task_view_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: crm_project_task
 #: model:ir.model,name:crm_project_task.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: crm_project_task
 #: model:ir.model,name:crm_project_task.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: crm_project_task
 #: model:ir.actions.act_window,name:crm_project_task.wizard_crm_create_task_action
 #: model_terms:ir.ui.view,arch_db:crm_project_task.inherit_crm_lead_view_form_crm_project_task
 #: model_terms:ir.ui.view,arch_db:crm_project_task.wizard_crm_create_task_view_form
+#, fuzzy
 msgid "Create Task"
-msgstr ""
+msgstr "Crear tarefa"
 
 #. module: crm_project_task
 #: model:ir.model.fields,field_description:crm_project_task.field_crm_create_task__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: crm_project_task
 #: model:ir.model.fields,field_description:crm_project_task.field_crm_create_task__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: crm_project_task
 #: model:ir.model.fields,field_description:crm_project_task.field_res_company__crm_default_project_id
 #: model:ir.model.fields,field_description:crm_project_task.field_res_config_settings__crm_default_project_id
+#, fuzzy
 msgid "Crm Default Project"
-msgstr ""
+msgstr "Proxecto predeterminado en CRM"
 
 #. module: crm_project_task
 #: model:ir.model.fields,field_description:crm_project_task.field_crm_create_task__description
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: crm_project_task
 #: model:ir.model.fields,field_description:crm_project_task.field_crm_create_task__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: crm_project_task
 #: model:ir.model.fields,field_description:crm_project_task.field_crm_create_task__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: crm_project_task
 #: model:ir.model.fields,field_description:crm_project_task.field_crm_create_task__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: crm_project_task
 #: model:ir.model.fields,field_description:crm_project_task.field_crm_create_task__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: crm_project_task
 #: model:ir.model.fields,field_description:crm_project_task.field_crm_create_task__lead_id
 #: model:ir.model.fields,field_description:crm_project_task.field_project_task__lead_id
+#, fuzzy
 msgid "Lead"
-msgstr ""
+msgstr "Iniciativa"
 
 #. module: crm_project_task
 #: model:ir.model,name:crm_project_task.model_crm_lead
 #: model_terms:ir.ui.view,arch_db:crm_project_task.view_task_form2_inherit_crm_project_task
+#, fuzzy
 msgid "Lead/Opportunity"
-msgstr ""
+msgstr "Iniciativa/Oportunidade"
 
 #. module: crm_project_task
 #. odoo-python
 #: code:addons/crm_project_task/wizards/crm_create_task.py:0
+#, fuzzy
 msgid ""
 "Project not configured in settings, please contact with your administrator."
 msgstr ""
+"Non hai ningún proxecto configurado nos axustes, contacte co seu "
+"administrador."
 
 #. module: crm_project_task
 #: model_terms:ir.ui.view,arch_db:crm_project_task.res_config_settings_view_form
+#, fuzzy
 msgid "Projects"
-msgstr ""
+msgstr "Proxectos"
 
 #. module: crm_project_task
 #: model:ir.model,name:crm_project_task.model_project_task
 #: model:ir.model.fields,field_description:crm_project_task.field_crm_lead__task_ids
+#, fuzzy
 msgid "Task"
-msgstr ""
+msgstr "Tarefa"
 
 #. module: crm_project_task
 #. odoo-python
 #: code:addons/crm_project_task/wizards/crm_create_task.py:0
+#, fuzzy
 msgid "Task %s created."
-msgstr ""
+msgstr "Tarefa %s creada."
 
 #. module: crm_project_task
 #: model:ir.model.fields,field_description:crm_project_task.field_crm_create_task__task_name
+#, fuzzy
 msgid "Task Name"
-msgstr ""
+msgstr "Nome da tarefa"
 
 #. module: crm_project_task
 #. odoo-python
 #: code:addons/crm_project_task/wizards/crm_create_task.py:0
+#, fuzzy
 msgid "Task created from lead/opportunity %s"
-msgstr ""
+msgstr "Tarefa creada desde a iniciativa/oportunidade %s"
 
 #. module: crm_project_task
 #: model_terms:ir.ui.view,arch_db:crm_project_task.inherit_crm_lead_view_form_crm_project_task
+#, fuzzy
 msgid "Task(s)"
-msgstr ""
+msgstr "Tarefa(s)"
 
 #. module: crm_project_task
 #: model:ir.model,name:crm_project_task.model_crm_create_task
+#, fuzzy
 msgid "Wizard to create task"
-msgstr ""
+msgstr "Asistente para crear tarefa"
