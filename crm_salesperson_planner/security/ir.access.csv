@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+personal_salesperson_planner_visit,Personal Salesperson Planner Visit,crm.salesperson.planner.visit,sales_team.group_sale_salesman,crud,"['|',('user_id','=',user.id),('user_id','=',False)]"
+all_salesperson_planner_visit,All Salesperson Planner Visit,crm.salesperson.planner.visit,sales_team.group_sale_salesman_all_leads,crud,
+crm_salesperson_planner_visit_comp_rule,CRM Salesperson planner visit multi-company,crm.salesperson.planner.visit,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+crm_salesperson_planner_visit_template_company_rule,CRM Salesperson planner visit template multi-company,crm.salesperson.planner.visit.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_crm_salesperson_planner_visit_close_reason_user,crm.salesperson.planner.visit.close.reason.user,crm.salesperson.planner.visit.close.reason,sales_team.group_sale_salesman,r,
+access_crm_salesperson_planner_visit_close_reason_manager,crm.salesperson.planner.visit.close.reason.manager,crm.salesperson.planner.visit.close.reason,sales_team.group_sale_manager,crud,
+personal_salesperson_planner_visit_template,Personal Salesperson Planner Visit Template,crm.salesperson.planner.visit.template,sales_team.group_sale_salesman,crud,"['|',('user_id','=',user.id),('user_id','=',False)]"
+all_salesperson_planner_visit_template,All Salesperson Planner Visit Template,crm.salesperson.planner.visit.template,sales_team.group_sale_salesman_all_leads,crud,
+access_crm_salesperson_planner_visit_close_wiz,access_crm_salesperson_planner_visit_close_wiz,crm.salesperson.planner.visit.close.wiz,sales_team.group_sale_salesman,crud,
+access_crm_salesperson_planner_visit_template_create,access_crm_salesperson_planner_visit_template_create,crm.salesperson.planner.visit.template.create,sales_team.group_sale_salesman,crud,
