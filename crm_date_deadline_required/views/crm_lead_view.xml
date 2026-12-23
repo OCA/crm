@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2025 Moduon Team S.L.
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0) -->
+<data>
+    <record id="crm_lead_view_form_inherit" model="ir.ui.view">
+        <field name="name">Date deadline required form</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_deadline']" position="attributes">
+                <attribute name="required">type == 'opportunity'</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="quick_create_opportunity_form_inherit" model="ir.ui.view">
+        <field name="name">CRM Lead Kanban - Custom Field</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.quick_create_opportunity_form" />
+        <field name="priority" eval="99" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='phone']/.." position="after">
+                <div class="d-flex align-items-center" colspan="2">
+                    <i class="oi" data-icon="calendar_today" title="Expected Closing" />
+                    <field
+                        name="date_deadline"
+                        placeholder="Expected Closing"
+                        nolabel="1"
+                        class="o_field_highlight"
+                        required="type == 'opportunity'"
+                    />
+                </div>
+            </xpath>
+        </field>
+    </record>
+</data>
