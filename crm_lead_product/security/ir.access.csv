@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_crm_lead_line_group_user,crm.lead.line,crm.lead.line,base.group_user,crud,
+access_crm_product_report_user,crm.product.report.user,crm.product.report,base.group_user,r,

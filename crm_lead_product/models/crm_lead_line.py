@@ -21,10 +21,10 @@ class CrmLeadLine(models.Model):
                     rec.expected_revenue * rec.lead_id.probability * (1 / 100)
                 )
 
-    lead_id = fields.Many2one("crm.lead", string="Lead")
+    lead_id = fields.Many2one("crm.lead")
     name = fields.Char("Description", required=True, translate=True)
     product_id = fields.Many2one(
-        "product.product", string="Product", index=True, domain=[("sale_ok", "=", True)]
+        "product.product", index=True, domain=[("sale_ok", "=", True)]
     )
     category_id = fields.Many2one(
         "product.category", string="Product Category", index=True
@@ -73,12 +73,9 @@ class CrmLeadLine(models.Model):
             self.price_unit = product.list_price
             if product.name:
                 self.name = product.name
-            if (
-                not self.uom_id
-                or product.uom_id.relative_uom_id.id != self.uom_id.relative_uom_id.id
-            ):
-                self.uom_id = product.uom_id.id
             allowed_uoms = product.uom_id | product.uom_ids
+            if self.uom_id not in allowed_uoms:
+                self.uom_id = product.uom_id
             domain["uom_id"] = [("id", "in", allowed_uoms.ids)]
             if self.uom_id and self.uom_id.id != product.uom_id.id:
                 self.price_unit = product.uom_id._compute_price(
@@ -111,12 +108,11 @@ class CrmLeadLine(models.Model):
             if product_tmpl.name and not self.name:
                 self.name = product_tmpl.name
             self.category_id = product_tmpl.categ_id
-            if self.product_id:
-                # Check if there are already defined product and remove
-                # if it does not match
-                if self.product_id.product_tmpl_id != product_tmpl:
-                    self.product_id = None
-                    self.name = product_tmpl.name
+            # Check if there are already defined product and remove
+            # if it does not match
+            if self.product_id and self.product_id.product_tmpl_id != product_tmpl:
+                self.product_id = None
+                self.name = product_tmpl.name
 
     @api.onchange("uom_id")
     def _onchange_uom_id(self):

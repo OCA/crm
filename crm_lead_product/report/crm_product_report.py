@@ -15,8 +15,8 @@ class ActivityReport(models.Model):
 
     active = fields.Boolean(readonly=True)
     campaign_id = fields.Many2one("utm.campaign", "Campaing", readonly=True)
-    country_id = fields.Many2one("res.country", "Country", readonly=True)
-    company_id = fields.Many2one("res.company", "Company", readonly=True)
+    country_id = fields.Many2one("res.country", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
     create_date = fields.Datetime(readonly=True)
     date_closed = fields.Datetime("Closed Date", readonly=True)
     date_conversion = fields.Datetime("Conversion Date", readonly=True)
@@ -27,17 +27,17 @@ class ActivityReport(models.Model):
     partner_id = fields.Many2one("res.partner", "Partner/Customer", readonly=True)
     partner_name = fields.Char("Contact Name", readonly=True)
     probability = fields.Float(aggregator="avg", readonly=True)
-    stage_id = fields.Many2one("crm.stage", "Stage", readonly=True)
+    stage_id = fields.Many2one("crm.stage", readonly=True)
     team_id = fields.Many2one("crm.team", "Sales Team", readonly=True)
     type = fields.Selection(
         [("lead", "Lead"), ("opportunity", "Opportunity")],
         help="Type is used to separate Leads and Opportunities",
     )
     user_id = fields.Many2one("res.users", "Salesperson", readonly=True)
-    category_id = fields.Many2one("product.category", "Category", readonly=True)
+    category_id = fields.Many2one("product.category", readonly=True)
     expected_revenue = fields.Float(readonly=True)
     prorated_revenue = fields.Float(readonly=True)
-    product_id = fields.Many2one("product.product", "Product", readonly=True)
+    product_id = fields.Many2one("product.product", readonly=True)
     product_qty = fields.Integer("Product Quantity", readonly=True)
     product_tmpl_id = fields.Many2one(
         "product.template", "Product Template", readonly=True
