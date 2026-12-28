@@ -222,3 +222,39 @@ class TestCrmLeadLine(TransactionCase):
             round(lead_line_1.expected_revenue * self.lead.probability * (1 / 100), 5),
             "Expected revenue should be planned revenue times the probability",
         )
+
+    def test_03_product_change_resets_uom_not_allowed(self):
+        product = self.product_obj.create(
+            {
+                "name": "Product sold in hours",
+                "uom_id": self.env.ref("uom.product_uom_hour").id,
+                "list_price": 30.0,
+            }
+        )
+        lead_line = self.lead_line_obj.create(
+            {
+                "lead_id": self.lead.id,
+                "name": product.name,
+                "product_id": product.id,
+                "uom_id": self.env.ref("uom.product_uom_unit").id,
+            }
+        )
+        lead_line._onchange_product_id()
+        self.assertEqual(lead_line.uom_id, product.uom_id)
+        self.assertEqual(lead_line.price_unit, 30.0)
+
+    def test_04_product_change_keeps_allowed_uom(self):
+        dozen = self.env.ref("uom.product_uom_dozen")
+        dozen.active = True
+        self.product_1.uom_ids = dozen
+        lead_line = self.lead_line_obj.create(
+            {
+                "lead_id": self.lead.id,
+                "name": self.product_1.name,
+                "product_id": self.product_1.id,
+                "uom_id": dozen.id,
+            }
+        )
+        lead_line._onchange_product_id()
+        self.assertEqual(lead_line.uom_id, dozen)
+        self.assertEqual(lead_line.price_unit, 12 * self.product_1.list_price)
