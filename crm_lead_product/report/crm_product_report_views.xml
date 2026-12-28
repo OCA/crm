@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <!-- Opportunities by user and team pivot View -->
     <record id="crm_opportunity_report_view_pivot" model="ir.ui.view">
         <field name="name">crm.opportunity.report.pivot</field>
         <field name="model">crm.product.report</field>
-        <field name="priority">60</field>
+        <field name="priority" eval="60" />
         <field name="arch" type="xml">
             <pivot string="Pipeline Analysis">
                 <field name="stage_id" type="col" />
@@ -49,7 +49,7 @@
     <record id="crm_opportunity_report_view_search" model="ir.ui.view">
         <field name="name">crm.lead.search</field>
         <field name="model">crm.product.report</field>
-        <field name="priority">32</field>
+        <field name="priority" eval="32" />
         <field name="arch" type="xml">
             <search string="Opportunities Analysis">
                 <filter

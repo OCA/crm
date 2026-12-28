@@ -1,4 +1,4 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="view_tree_lead_line" model="ir.ui.view">
         <field name="name">crm.lead.line.tree - crm_lead_product</field>
